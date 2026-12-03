@@ -36,6 +36,7 @@ LINK_PATHS=(
 COPY_PATHS=(
     "install_file"
     "xlogout"
+    "chromium_proxy.sh"
 )
 
 # === 工具函数 ===
