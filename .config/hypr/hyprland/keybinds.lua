@@ -123,14 +123,15 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:spe
 
 
 -- Apps
-hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("uwsm app -- " .. terminal))
-hl.bind(mainMod .. " + T",      hl.dsp.exec_cmd("uwsm app -- " .. terminal))
-hl.bind(mainMod .. " + B",      hl.dsp.exec_cmd("uwsm app -- firefox"))
-hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd("uwsm app -- " .. fileManager))
-hl.bind(mainMod .. " + D",      hl.dsp.exec_cmd("uwsm app -- " .. menu))
-hl.bind(mainMod .. " + C",      hl.dsp.exec_cmd("uwsm app -- " .. editor))
-hl.bind(mainMod .. " + M",      hl.dsp.exec_cmd("uwsm app -- lx-music-desktop"))
-hl.bind(mainMod .. " + Z",      hl.dsp.exec_cmd("uwsm app -- zotero"))
+hl.bind(mainMod .. " + Return",     hl.dsp.exec_cmd("uwsm app -- " .. terminal))
+hl.bind(mainMod .. " + T",          hl.dsp.exec_cmd("uwsm app -- " .. terminal))
+hl.bind(mainMod .. " + B",          hl.dsp.exec_cmd("uwsm app -- firefox"))
+hl.bind(mainMod .. " + SHIFT + B",  hl.dsp.exec_cmd("uwsm app -- env LANGUAGE=zh chromium"))
+hl.bind(mainMod .. " + E",          hl.dsp.exec_cmd("uwsm app -- " .. fileManager))
+hl.bind(mainMod .. " + D",          hl.dsp.exec_cmd("uwsm app -- " .. menu))
+hl.bind(mainMod .. " + C",          hl.dsp.exec_cmd("uwsm app -- " .. editor))
+hl.bind(mainMod .. " + M",          hl.dsp.exec_cmd("uwsm app -- lx-music-desktop"))
+hl.bind(mainMod .. " + Z",          hl.dsp.exec_cmd("uwsm app -- zotero"))
 
 
 -- Screenshot
