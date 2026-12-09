@@ -43,12 +43,13 @@
     },
     // Modules configuration
     "hyprland/workspaces": {
-        "format": "{icon}",
+        "format": "{name}",
         "on-click": "activate",
+        "show-special": true,
         "format-icons": {
             //"active": " "
         },
-        "sort-by-number": true,
+        "sort-by": "id",
         "persistent-workspaces":{
             //  "*": 5 // 5 workspaces by default on every monitor
             // "HDMI-A-1": 3 // but only three on HDMI-A-1
