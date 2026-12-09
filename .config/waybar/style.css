@@ -82,6 +82,12 @@ window#waybar {
     color: @background;
 }
 
+/* special 暂存区格子：斜体 + pywal 色区分 */
+#workspaces button.special {
+    color: @color6;
+    font-style: italic;
+}
+
 /* 一些特殊模块可以单独改颜色（利用 Pywal 变量） */
 #network.disconnected {
     color: @color1;
