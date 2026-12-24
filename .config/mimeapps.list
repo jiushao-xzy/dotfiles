@@ -8,3 +8,4 @@ image/avif=imv-dir.desktop
 image/bmp=imv-dir.desktop
 
 [Added Associations]
+audio/mpeg=firefox.desktop;
