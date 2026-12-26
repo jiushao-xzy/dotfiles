@@ -6,6 +6,9 @@ image/gif=imv-dir.desktop
 image/webp=imv-dir.desktop
 image/avif=imv-dir.desktop
 image/bmp=imv-dir.desktop
+x-scheme-handler/antigravity=antigravity-app.desktop
 
 [Added Associations]
 audio/mpeg=firefox.desktop;
+x-scheme-handler/antigravity=antigravity-app.desktop;
+video/mp4=firefox.desktop;

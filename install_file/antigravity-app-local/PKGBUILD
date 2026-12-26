@@ -1,0 +1,69 @@
+# Maintainer: local
+#
+# Google Antigravity App（官方 Linux x64 tarball 重打包，/opt 布局）
+# 包名加 -local 后缀：与 AUR/官方可能的 antigravity-app 同名包错开，
+# pacman -Syu / paru 升级不会覆盖本地安装
+#
+# 官方下载 URL 含内部构建号（${_build}，形如 2.43.1-4643048328658944），
+# 无法从 pkgver 推导。升级方法：
+#   1. 抓 https://antigravity.google/docs/getting-started.md 找新版本 linux-x64 URL
+#   2. 更新 pkgver 与 _build，重算 sha256sums（makepkg -g >> PKGBUILD）
+#   3. 重新 makepkg -sf
+# 图标 antigravity-app.png 从官方 tarball 内 resources/app.asar.unpacked/icon.ico
+# 的 256x256 PNG 帧无损提取（上游未提供 Linux 图标/desktop 文件）
+
+pkgname=antigravity-app-local
+pkgver=2.43.1
+_build=2.43.1-4643048328658944
+pkgrel=1
+pkgdesc="Google Antigravity App: standalone desktop app to launch, guide and monitor multiple AI agents (official binary, /opt layout)"
+arch=('x86_64')
+url="https://antigravity.google/"
+license=('custom: commercial')
+provides=('antigravity-app')
+conflicts=('antigravity-app')
+# 自包含 Electron 二进制（内嵌 JS/resources/asar），strip 会破坏运行时
+options=('!strip')
+install=$pkgname.install
+# 依赖集合参照 VSCode/Electron 惯例：GUI/声音/密钥环/输入/浏览器跳转
+depends=('alsa-lib' 'gcc-libs' 'glibc' 'gtk3' 'libnotify' 'libsecret'
+         'libxkbfile' 'libxss' 'nss' 'xdg-utils')
+optdepends=('org.freedesktop.secrets: 钥匙串存储统一认证层登录凭证'
+            'bubblewrap: Terminal sandbox 功能'
+            'ttf-liberation: 无内嵌中文字体时的西文兜底')
+
+source=("Antigravity-${pkgver}.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/${_build}/linux-x64/Antigravity.tar.gz"
+        "antigravity-app-local.wrapper"
+        "antigravity-app.desktop"
+        "antigravity-app.png")
+sha256sums=('2aed59bc5be8c50df6b3b7500ba79b873dccd77d808606e87ce54f1971cce44a'
+            'c5a44bbb33d960858ce15b0ed215ff5e4eac486bc63b3f3b8b7c4d36f59d711b'
+            'e5bdf6d3e7c486e02b3420735952d66b4454e67ac4a6918a5a4b19798753b5b4'
+            '5c8d92e3686587ce16e9e53d419dbebc98bcf6c6c7191da3636d7f671afd46ee')
+
+package() {
+  # 官方 tarball 顶层目录为 Antigravity-x64（Electron 平铺布局），整体搬入 /opt
+  # --no-preserve=ownership：无特权构建环境统一属主，最终包属主由 makepkg 压缩阶段处理
+  install -dm755 "${pkgdir}/opt/antigravity-app"
+  cp -a --no-preserve=ownership "${srcdir}/Antigravity-x64/." \
+    "${pkgdir}/opt/antigravity-app/"
+
+  # /usr/bin 启动器（沿用 wechat-local/qq 的 wrapper 模式）
+  install -Dm755 "${srcdir}/antigravity-app-local.wrapper" \
+    "${pkgdir}/usr/bin/antigravity-app"
+
+  # desktop 与 hicolor 图标（pacman 的 alpm hook 自动刷新缓存）
+  install -Dm644 "${srcdir}/antigravity-app.desktop" \
+    "${pkgdir}/usr/share/applications/antigravity-app.desktop"
+  install -Dm644 "${srcdir}/antigravity-app.png" \
+    "${pkgdir}/usr/share/icons/hicolor/256x256/apps/antigravity-app.png"
+
+  # 许可证
+  install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
+  install -m644 "${pkgdir}/opt/antigravity-app/LICENSE.electron.txt" \
+    "${pkgdir}/opt/antigravity-app/LICENSES.chromium.html" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/"
+
+  # chrome-sandbox 保持 0755；内核不支持非特权 user namespaces 时由 .install 兜底加 SUID
+  chmod 0755 "${pkgdir}/opt/antigravity-app/chrome-sandbox"
+}

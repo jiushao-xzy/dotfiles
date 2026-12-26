@@ -1,0 +1,20 @@
+post_install() {
+  _sandbox_perm
+  echo ">>> Google Antigravity App 安装完成：/opt/antigravity-app"
+  echo ">>> 首次启动请用浏览器完成 Google 账号登录（统一认证层，CLI/IDE 扩展共用凭证）"
+  echo ">>> 应用内自动更新对 /opt 无写权限；升级请更新 PKGBUILD 重新构建"
+}
+
+post_upgrade() {
+  _sandbox_perm
+}
+
+_sandbox_perm() {
+  # Electron sandbox：内核支持非特权 user namespaces 时 chrome-sandbox 无需 SUID
+  # （Arch 默认内核开启），不支持时才设 SUID
+  if [[ -L /proc/self/ns/user ]] && unshare --user true 2>/dev/null; then
+    chmod 0755 /opt/antigravity-app/chrome-sandbox
+  else
+    chmod 4755 /opt/antigravity-app/chrome-sandbox
+  fi
+}

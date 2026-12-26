@@ -1,0 +1,5 @@
+#!/bin/bash
+# antigravity-app-local launcher
+# 应用内自动更新（electron-updater generic provider）对 /opt 无写权限会失败，
+# 升级请重建本包；或在应用 Settings 中将 Update Mode 设为 manual/none 消除提示
+exec /opt/antigravity-app/antigravity-app "$@"

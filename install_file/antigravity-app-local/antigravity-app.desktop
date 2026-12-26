@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Google Antigravity
+GenericName=Agentic Development Platform
+Comment=Launch, guide and monitor multiple AI agents in parallel
+Comment[zh_CN]=并行启动、引导并监控多个 AI 代理
+Exec=/usr/bin/antigravity-app %U
+Icon=antigravity-app
+Terminal=false
+StartupNotify=true
+StartupWMClass=antigravity-app
+Categories=Development;IDE;
+MimeType=inode/directory;
