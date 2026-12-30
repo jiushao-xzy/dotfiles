@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "values": {
+    "fullscreen": true,
+    "terminalImages": true,
+    "lang": "zh"
+  },
+  "imported": {
+    "from": "none, /home/xzy/.dsh/profiles/dsh-tui/cordis.patch.yml",
+    "at": 1798617076908
+  }
+}
