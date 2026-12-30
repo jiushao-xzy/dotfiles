@@ -11,4 +11,5 @@ x-scheme-handler/antigravity=antigravity-app.desktop
 [Added Associations]
 audio/mpeg=firefox.desktop;
 x-scheme-handler/antigravity=antigravity-app.desktop;
-video/mp4=firefox.desktop;
+video/mp4=mpv.desktop;firefox.desktop;
+inode/directory=dev.zed.Zed.desktop;

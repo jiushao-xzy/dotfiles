@@ -29,3 +29,7 @@ fastfetch | lolcat
 
 export NVM_DIR="$HOME/.nvm"
 source /usr/share/nvm/init-nvm.sh
+
+
+# Added by Antigravity CLI installer
+export PATH="$HOME/.local/bin:$PATH"
